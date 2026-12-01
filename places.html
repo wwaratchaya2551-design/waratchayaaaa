@@ -1,0 +1,266 @@
+
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ที่เที่ยว | เที่ยวบ้านเรา</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .place-img {
+      width: 100%;
+      max-width: 520px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 10px 0 8px 0;
+      display: block;
+    }
+
+    /* ส่วนตกแต่งช่องค้นหาและตัวกรองอำเภอ */
+    .search-filter-box {
+      background-color: #f8f9fa;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-filter-box input,
+    .search-filter-box select {
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .district-badge {
+      display: inline-block;
+      background-color: #e3f2fd;
+      color: #0d47a1;
+      font-size: 0.85em;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 12px;
+      margin-bottom: 6px;
+    }
+
+    /* ลิงก์แผนที่ใต้ภาพ */
+    .map-link-box {
+      margin-bottom: 14px;
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #e8f5e9;
+      color: #1b5e20;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      font-weight: bold;
+      border: 1px solid #c8e6c9;
+      transition: background-color 0.2s;
+    }
+
+    .map-link:hover {
+      background-color: #c8e6c9;
+    }
+
+    #no-result {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      color: #666;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="site-name">เที่ยวบ้านเรา</p>
+    <nav aria-label="เมนูหลัก">
+      <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="places.html">ที่เที่ยว</a></li>
+        <li><a href="food.html">อาหาร</a></li>
+        <li><a href="plan.html">วางแผนเที่ยว</a></li>
+        <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+        <li><a href="login.html">เข้าสู่ระบบ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>แหล่งท่องเที่ยวแนะนำ</h1>
+
+    <!-- กล่องค้นหาและเลือกอำเภอ -->
+    <div class="search-filter-box">
+      <input type="text" id="searchInput" placeholder="ค้นหาชื่อสถานที่ท่องเที่ยว หรือคำสำคัญ..." onkeyup="filterPlaces()">
+      <select id="districtSelect" onchange="filterPlaces()">
+        <option value="all">ทุกอำเภอ (ทั้ง 8 อำเภอ)</option>
+        <option value="เมืองประจวบคีรีขันธ์">อ.เมืองประจวบคีรีขันธ์</option>
+        <option value="หัวหิน">อ.หัวหิน</option>
+        <option value="ปราณบุรี">อ.ปราณบุรี</option>
+        <option value="สามร้อยยอด">อ.สามร้อยยอด</option>
+        <option value="กุยบุรี">อ.กุยบุรี</option>
+        <option value="ทับสะแก">อ.ทับสะแก</option>
+        <option value="บางสะพาน">อ.บางสะพาน</option>
+        <option value="บางสะพานน้อย">อ.บางสะพานน้อย</option>
+      </select>
+    </div>
+
+    <div id="no-result">ไม่พบสถานที่ท่องเที่ยวที่ตรงกับการค้นหา</div>
+
+    <!-- สถานที่เดิม 1 -->
+    <section class="card place-card" data-district="เมืองประจวบคีรีขันธ์">
+      <span class="district-badge">อ.เมืองประจวบคีรีขันธ์</span>
+      <h2>เขาช่องกระจก</h2>
+      <img class="place-img" src="images/Kaow.jpg" alt="เขาช่องกระจก จังหวัดประจวบคีรีขันธ์">
+      <div class="map-link-box">
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=เขาช่องกระจก+ประจวบคีรีขันธ์" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+      </div>
+      <p>เป็นสถานที่ท่องเที่ยวสำคัญและเป็นสัญลักษณ์ของเมืองประจวบคีรีขันธ์ ตั้งอยู่บริเวณด้านหลังศาลากลางจังหวัด ในเขตเทศบาลเมืองประจวบคีรีขันธ์</p>
+      <ul>
+        <li><strong>ลักษณะเด่น:</strong> ภูเขาขนาดย่อม สูงประมาณ 245 เมตรจากระดับน้ำทะเล ด้านทิศเหนือมีช่องทะลุโปร่งคล้ายกรอบกระจก</li>
+        <li><strong>การเดินขึ้น:</strong> เดินขึ้นบันไดคอนกรีตจำนวน 396 ขั้น</li>
+        <li><strong>สิ่งที่น่าสนใจ:</strong> สักการะรอยพระพุทธบาทจำลอง ณ วัดธรรมิการามวรวิหาร, ชมต้นพระศรีมหาโพธิ์ และจุดชมวิว 360 องศา มองเห็นโค้งอ่าวประจวบ อ่าวมะนาว และอ่าวน้อย</li>
+        <li><strong>เวลาเปิดทำการ:</strong> เปิดให้เข้าชมทุกวัน เวลา 05.00 – 20.00 น.</li>
+      </ul>
+    </section>
+
+    <!-- สถานที่เดิม 2 -->
+    <section class="card place-card" data-district="เมืองประจวบคีรีขันธ์">
+      <span class="district-badge">อ.เมืองประจวบคีรีขันธ์</span>
+      <h2>ศาลหลักเมืองประจวบคีรีขันธ์</h2>
+      <img class="place-img" src="images/lukmuang.jpg" alt="ศาลหลักเมืองประจวบคีรีขันธ์">
+      <div class="map-link-box">
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=ศาลหลักเมืองประจวบคีรีขันธ์" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+      </div>
+      <p>ตั้งอยู่บนถนนสละชีพ ตำบลประจวบคีรีขันธ์ อำเภอเมืองประจวบคีรีขันธ์ (ตรงข้ามศาลากลางจังหวัด และใกล้กับเขาช่องกระจก)</p>
+      <ul>
+        <li><strong>สถาปัตยกรรม:</strong> อาคารทรงจตุรมุขยอดปรางค์ 9 ชั้น ศิลปะแบบลพบุรีผสมผสานศิลปะไทย</li>
+        <li><strong>องค์หลักเมือง:</strong> นามว่า "จตุโชค" ทำจากไม้ตะเคียนจากอำเภอกุยบุรี ยอดแกะสลักศิลปะศรีวิชัย 4 เศียร 4 พักตร์</li>
+        <li><strong>เวลาเปิดทำการ:</strong> เปิดทุกวัน ตั้งแต่เวลา 08.00 – 19.00 น.</li>
+      </ul>
+    </section>
+ <!-- เพิ่มเติม: อ.หัวหิน -->
+    <section class="card place-card" data-district="หัวหิน">
+      <span class="district-badge">อ.หัวหิน</span>
+      <h2>สถานีรถไฟหัวหิน</h2>
+      <img class="place-img" src="images/market-village.jpg" alt="มาร์เก็ตวิลเลจหัวหิน">
+      <div class="map-link-box">
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=มาร์เก็ตวิลเลจหัวหิน" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+      </div>
+      <p>เป็นศูนย์การค้าขนาดใหญ่ใจกลางเมืองหัวหิน ตั้งอยู่ริมถนนเพชรเกษม อำเภอหัวหิน จังหวัดประจวบคีรีขันธ์ </p>
+    </section>
+
+    <!-- เพิ่มเติม: อ.ปราณบุรี -->
+    <section class="card place-card" data-district="ปราณบุรี">
+      <span class="district-badge">อ.ปราณบุรี</span>
+      <h2>วนอุทยานปราณบุรี</h2>
+      <img class="place-img" src="images/ปราณ.jpg" alt="วนอุทยานปราณบุรี">
+      <div class="map-link-box">
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=วนอุทยานปราณบุรี" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+      </div>
+      <p>เส้นทางศึกษาธรรมชาติป่าชายเลนบนสะพานไม้ทอดยาว ท่ามกลางต้นโกงกางและทุ่งโปรงทองสีเขียวขจี</p>
+    </section>
+
+    <!-- เพิ่มเติม: อ.สามร้อยยอด -->
+    <section class="card place-card" data-district="สามร้อยยอด">
+      <span class="district-badge">อ.สามร้อยยอด</span>
+      <h2>ถ้ำพระยานคร (อุทยานแห่งชาติเขาสามร้อยยอด)</h2>
+      <img class="place-img" src="images/2_1.jpg" alt="ถ้ำพระยานคร">
+      <div class="map-link-box">
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=ถ้ำพระยานคร+สามร้อยยอด" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+      </div>
+      <p>ถ้ำขนาดใหญ่ที่มีปล่องด้านบนให้แสงอาทิตย์ส่องลงมากระทบพระที่นั่งคูหาคฤหาสน์อย่างงดงาม เป็นสัญลักษณ์ประจำจังหวัดประจวบคีรีขันธ์</p>
+    </section>
+
+    <!-- เพิ่มเติม: อ.กุยบุรี -->
+    <section class="card place-card" data-district="กุยบุรี">
+      <span class="district-badge">อ.กุยบุรี</span>
+      <h2>จุดชมสัตว์ป่า อุทยานแห่งชาติกุยบุรี</h2>
+      <img class="place-img" src="images/photo_no2.jpg" alt="อุทยานแห่งชาติกุยบุรี">
+      <div class="map-link-box">
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=อุทยานแห่งชาติกุยบุรี" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+      </div>
+      <p>แหล่งท่องเที่ยวเชิงอนุรักษ์ที่ขึ้นชื่อเรื่องการนั่งรถชมโขลงช้างป่าและฝูงกระทิงตามธรรมชาติในบรรยากาศซาฟารีเมืองไทย</p>
+    </section>
+
+    <!-- เพิ่มเติม: อ.ทับสะแก -->
+    <section class="card place-card" data-district="ทับสะแก">
+      <span class="district-badge">อ.ทับสะแก</span>
+      <h2>อุทยานแห่งชาติน้ำตกห้วยยาง</h2>
+      <img class="place-img" src="images/น้ำตก.jpg" alt="น้ำตกห้วยยาง ทับสะแก">
+      <div class="map-link-box">
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=อุทยานแห่งชาติน้ำตกห้วยยาง" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+      </div>
+      <p>น้ำตกขนาดใหญ่ท่ามกลางผืนป่าตะนาวศรี มีหลายชั้นให้เดินศึกษาธรรมชาติและเล่นน้ำคลายร้อน</p>
+    </section>
+
+    <!-- เพิ่มเติม: อ.บางสะพาน -->
+    <section class="card place-card" data-district="บางสะพาน">
+      <span class="district-badge">อ.บางสะพาน</span>
+      <h2>วัดทางสาย (พระมหาธาตุเจดีย์ภักดีประกาศ)</h2>
+      <img class="place-img" src="images/1.jpg" alt="วัดทางสาย บางสะพาน">
+      <div class="map-link-box">
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=วัดทางสาย+บางสะพาน" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+      </div>
+      <p>ตั้งอยู่บนยอดเขาธงชัย ริมหาดบ้านกรูด โดดเด่นด้วยสถาปัตยกรรมเจดีย์ 9 ยอดและจุดชมวิวชายหาดโค้งสวยงาม</p>
+    </section>
+
+    <!-- เพิ่มเติม: อ.บางสะพานน้อย -->
+    <section class="card place-card" data-district="บางสะพานน้อย">
+      <span class="district-badge">อ.บางสะพานน้อย</span>
+      <h2>เกาะทะลุ</h2>
+      <img class="place-img" src="images/grehht.jpg" alt="เกาะทะลุ บางสะพานน้อย">
+      <div class="map-link-box">
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=เกาะทะลุ+บางสะพานน้อย" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+      </div>
+      <p>เกาะที่มีเอกลักษณ์เป็นช่องหินทะลุกลางหน้าผา น้ำทะเลใส หาดทรายขาว เหมาะสำหรับการดำน้ำตื้นดูปะการังและฝูงปลา</p>
+    </section>
+
+    <a class="button" href="plan.html">จัดแผนเที่ยวหนึ่งวัน</a>
+  </main>
+
+  <footer>
+    <p>วรัชยา เยื่อใย รหัสประจำตัว 070 | ใบงานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
+  </footer>
+
+  <!-- สคริปต์สำหรับค้นหาและกรองอำเภอ -->
+  <script>
+    function filterPlaces() {
+      const searchText = document.getElementById('searchInput').value.toLowerCase();
+      const selectedDistrict = document.getElementById('districtSelect').value;
+      const cards = document.querySelectorAll('.place-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const district = card.getAttribute('data-district');
+        const cardText = card.textContent.toLowerCase();
+
+        const matchesDistrict = (selectedDistrict === 'all' || district === selectedDistrict);
+        const matchesSearch = cardText.includes(searchText);
+
+        if (matchesDistrict && matchesSearch) {
+          card.style.display = 'block';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('no-result').style.display = (visibleCount === 0) ? 'block' : 'none';
+    }
+  </script>
+</body>
+</html>

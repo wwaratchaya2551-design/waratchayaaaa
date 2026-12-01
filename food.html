@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>อาหารและของฝาก | เที่ยวบ้านเรา</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .food-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin: 15px 0;
+    }
+    .food-item {
+      border: 1px solid #d1e2d7;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      background: #F8E8D3;
+      text-align: center;
+    }
+    .food-item img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+    .food-item p {
+      padding: 10px;
+      margin: 0;
+      font-weight: bold;
+      color: #174c3c;
+    }
+
+    .search-filter-box {
+      background-color: #F8E8D3;
+      border: 1px solid #d1e2d7;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      margin: 1rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .search-filter-box input,
+    .search-filter-box select {
+      padding: 0.65rem 0.75rem;
+      font-size: 1rem;
+      border: 1px solid #d1e2d7;
+      border-radius: 0.35rem;
+      background-color: #ffffff;
+      color: #212121;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .restaurant-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .restaurant-card {
+      border: 1px solid #d1e2d7;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      background-color: #F8E8D3;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .restaurant-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 0.5rem;
+      margin: 0.5rem 0;
+      display: block;
+    }
+
+    .district-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: #ADD495;
+      color: #000000;
+      font-size: 0.85em;
+      font-weight: bold;
+      padding: 0.25rem 0.7rem;
+      border-radius: 0.35rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .map-link-box {
+      margin-bottom: 0.65rem;
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background-color: #FFF3D7;
+      color: #174c3c;
+      text-decoration: none;
+      padding: 0.35rem 0.7rem;
+      border-radius: 0.35rem;
+      font-size: 0.88em;
+      font-weight: bold;
+      border: 1px solid #d1e2d7;
+    }
+
+    .map-link:hover {
+      background-color: #FFBFC5;
+      color: #212121;
+    }
+
+    #no-food-result {
+      display: none;
+      text-align: center;
+      padding: 1rem;
+      background-color: #F8E8D3;
+      border: 1px solid #d1e2d7;
+      border-radius: 0.75rem;
+      color: #212121;
+      font-weight: bold;
+      margin-top: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="site-name">เที่ยวบ้านเรา</p>
+    <nav aria-label="เมนูหลัก">
+      <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="places.html">ที่เที่ยว</a></li>
+        <li><a href="food.html" aria-current="page">อาหาร</a></li>
+        <li><a href="plan.html">วางแผนเที่ยว</a></li>
+        <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+        <li><a href="login.html">เข้าสู่ระบบ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>อาหารและของฝาก</h1>
+
+    <!-- ส่วนเดิม 1 -->
+    <section class="card">
+      <h2>เมนูอาหารแนะนำ</h2>
+      <div class="food-gallery">
+        <div class="food-item">
+          <img src="images/Food.jpg" alt="อาหารทะเลสด">
+          <p>อาหารทะเลสดริมอ่าว</p>
+        </div>
+        <div class="food-item">
+          <img src="images/images.jpg" alt="ขนมจีนน้ำยาปู">
+          <p>ขนมจีนน้ำยาปู</p>
+        </div>
+        <div class="food-item">
+          <img src="images/aa1.jpg" alt="ส้มตำปูไทย">
+          <p>ส้มตำปูไทย</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ส่วนเดิม 2 -->
+    <section class="card">
+      <h2>อาหารพื้นถิ่น</h2>
+      <p>แนะนำเมนูเด่นของชุมชนเมืองประจวบคีรีขันธ์ พร้อมบอกว่าหาซื้อได้ที่ไหน</p>
+      <ul>
+        <li><strong>อาหารทะเลสด:</strong> หาทานได้ตามร้านอาหารริมอ่าวประจวบและตลาดโต้รุ่ง</li>
+        <li><strong>ขนมจีนน้ำยาปู:</strong> เมนูยอดนิยมตั้งอยู่ถนนสู้ศึก</li>
+        <li><strong>ส้มตำ:</strong> อาหารขึ้นชื่อประจำท้องถิ่นที่นักท่องเที่ยวนิยมแวะชิม</li>
+      </ul>
+    </section>
+
+    <!-- ส่วนเดิม 3 -->
+    <section class="card">
+      <h2>ของฝากจากชุมชน</h2>
+      <p>แนะนำผลิตภัณฑ์ท้องถิ่นและจุดจำหน่ายที่ผู้เดินทางแวะได้</p>
+      <ul>
+        <li><strong>สับปะรดกวนและสับปะรดอบแห้ง:</strong> ของดีขึ้นชื่อของจังหวัดประจวบคีรีขันธ์</li>
+        <li><strong>อาหารทะเลแปรรูป (ปลาหมึกแห้ง ปลาอินทรีเค็ม กะปิเคยแท้):</strong> หาซื้อได้ที่ร้านของฝากริมอ่าวประจวบและตลาดชุมชน</li>
+        <li><strong>ขนมหม้อแกงและขนมไทยพื้นบ้าน:</strong> เหมาะสำหรับซื้อกลับไปฝากครอบครัว</li>
+      </ul>
+    </section>
+
+    <!-- ส่วนที่เพิ่มใหม่: ค้นหาร้านอาหาร 8 อำเภอ (อำเภอละ 2 ร้าน) -->
+    <section class="card">
+      <h2>ร้านอาหารแนะนำประจำ 8 อำเภอ</h2>
+      <p>ค้นหาร้านอร่อยและร้านเด็ดประจำแต่ละอำเภอในจังหวัดประจวบคีรีขันธ์ พร้อมพิกัดแผนที่</p>
+
+      <div class="search-filter-box">
+        <input type="text" id="foodSearchInput" placeholder="ค้นหาชื่อร้านอาหาร หรือเมนู..." onkeyup="filterFood()">
+        <select id="foodDistrictSelect" onchange="filterFood()">
+          <option value="all">ทุกอำเภอ (ทั้ง 8 อำเภอ)</option>
+          <option value="เมืองประจวบคีรีขันธ์">อ.เมืองประจวบคีรีขันธ์</option>
+          <option value="หัวหิน">อ.หัวหิน</option>
+          <option value="ปราณบุรี">อ.ปราณบุรี</option>
+          <option value="สามร้อยยอด">อ.สามร้อยยอด</option>
+          <option value="กุยบุรี">อ.กุยบุรี</option>
+          <option value="ทับสะแก">อ.ทับสะแก</option>
+          <option value="บางสะพาน">อ.บางสะพาน</option>
+          <option value="บางสะพานน้อย">อ.บางสะพานน้อย</option>
+        </select>
+      </div>
+
+      <div id="no-food-result">ไม่พบร้านอาหารที่ตรงกับการค้นหา</div>
+
+      <div class="restaurant-grid">
+        <!-- 1. อ.เมืองประจวบคีรีขันธ์ (ร้านที่ 1) -->
+        <article class="restaurant-card food-card" data-district="เมืองประจวบคีรีขันธ์">
+          <span class="district-badge">อ.เมืองประจวบคีรีขันธ์</span>
+          <h3>ร้านเพลินสมุทร</h3>
+          <img class="restaurant-img" src="images/images (1).jpg" alt="ร้านเพลินสมุทร อ.เมืองประจวบคีรีขันธ์">
+          <div class="map-link-box">
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=ร้านเพลินสมุทร+ประจวบคีรีขันธ์" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+          </div>
+          <p>ร้านอาหารทะเลเก่าแก่ริมอ่าวประจวบ ขึ้นชื่อเรื่องปลาทูซาเตี๊ยะ ต้มยำปลาทู และอาหารทะเลสดใหม่</p>
+        </article>
+
+        <!-- 1. อ.เมืองประจวบคีรีขันธ์ (ร้านที่ 2) -->
+        <article class="restaurant-card food-card" data-district="เมืองประจวบคีรีขันธ์">
+          <span class="district-badge">อ.เมืองประจวบคีรีขันธ์</span>
+          <h3>ขนมจีนป้าน้อย ถนนสู้ศึก</h3>
+          <img class="restaurant-img" src="images/images (2).jpg" alt="ขนมจีนป้าน้อย อ.เมืองประจวบคีรีขันธ์">
+          <div class="map-link-box">
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=ขนมจีนป้าน้อย+ประจวบคีรีขันธ์" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+          </div>
+          <p>ร้านขนมจีนเจ้าดังในตัวเมืองประจวบฯ น้ำยาปูเข้มข้น ทานคู่กับไก่ทอดและผักสดพื้นบ้าน</p>
+        </article>
+
+        <!-- 2. อ.หัวหิน (ร้านที่ 1) -->
+        <article class="restaurant-card food-card" data-district="หัวหิน">
+          <span class="district-badge">อ.หัวหิน</span>
+          <h3>ร้านแสงไทยซีฟู้ด</h3>
+          <img class="restaurant-img" src="images/77731_1581671645651.jpg" alt="ร้านแสงไทยซีฟู้ด อ.หัวหิน">
+          <div class="map-link-box">
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=แสงไทยซีฟู้ด+หัวหิน" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+          </div>
+          <p>ร้านอาหารทะเลบรรยากาศติดริมทะเลหัวหิน เมนูแนะนำคือปูม้านึ่ง กุ้งเผา และหอยเชลล์อบเนยกระเทียม</p>
+        </article>
+
+        <!-- 2. อ.หัวหิน (ร้านที่ 2) -->
+        <article class="restaurant-card food-card" data-district="หัวหิน">
+          <span class="district-badge">อ.หัวหิน</span>
+          <h3>บ้านอิสระ หัวหิน</h3>
+          <img class="restaurant-img" src="images/Baan-Itsara-2.jpg" alt="บ้านอิสระ อ.หัวหิน">
+          <div class="map-link-box">
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=บ้านอิสระ+หัวหิน" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+          </div>
+          <p>บ้านไม้ริมทะเลบรรยากาศอบอุ่น โดดเด่นด้วยเมนูหอยตลับผัดซอสโหระพาและอาหารไทยพื้นบ้านรสจัดจ้าน</p>
+        </article>
+
+        <!-- 3. อ.ปราณบุรี (ร้านที่ 1) -->
+        <article class="restaurant-card food-card" data-district="ปราณบุรี">
+          <span class="district-badge">อ.ปราณบุรี</span>
+          <h3>ร้านอุดมโภชนา ปากน้ำปราณ</h3>
+          <img class="restaurant-img" src="images/images (3).jpg" alt="ร้านอุดมโภชนา อ.ปราณบุรี">
+          <div class="map-link-box">
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=อุดมโภชนา+ปากน้ำปราณ" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+          </div>
+          <p>ร้านดังประจำปากน้ำปราณ เสิร์ฟอาหารทะเลสดจากเรือประมงพื้นบ้าน เมนูเด็ดคือหมึกแดดเดียวและแกงส้มพริกนก</p>
+        </article>
+
+        <!-- 3. อ.ปราณบุรี (ร้านที่ 2) -->
+        <article class="restaurant-card food-card" data-district="ปราณบุรี">
+          <span class="district-badge">อ.ปราณบุรี</span>
+          <h3>ครัวแจ๋ว ปากน้ำปราณ</h3>
+          <img class="restaurant-img" src="images/img_8333.jpg" alt="ครัวแจ๋ว อ.ปราณบุรี">
+          <div class="map-link-box">
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=ครัวแจ๋ว+ปากน้ำปราณ" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+          </div>
+          <p>ร้านอาหารพื้นบ้านรสชาติถึงเครื่อง ขึ้นชื่อเรื่องยำชะคราม ปลาหมึกผัดไข่เค็ม และต้มยำรวมมิตรทะเล</p>
+        </article>
+
+        <!-- 4. อ.สามร้อยยอด (ร้านที่ 1) -->
+        <article class="restaurant-card food-card" data-district="สามร้อยยอด">
+          <span class="district-badge">อ.สามร้อยยอด</span>
+          <h3>ร้านยกซดซีฟู้ด สามร้อยยอด</h3>
+          <img class="restaurant-img" src="images/images (4).jpg" alt="ร้านยกซดซีฟู้ด อ.สามร้อยยอด">
+          <div class="map-link-box">
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=ยกซดซีฟู้ด+สามร้อยยอด" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+          </div>
+          <p>ร้านอาหารทะเลบรรยากาศดีใกล้เขาสามร้อยยอด ขึ้นชื่อเรื่องปูม้าสด ปลากะพงทอดน้ำปลา และหอยนางรมสด</p>
+        </article>
+
+        <!-- 4. อ.สามร้อยยอด (ร้านที่ 2) -->
+        <article class="restaurant-card food-card" data-district="สามร้อยยอด">
+          <span class="district-badge">อ.สามร้อยยอด</span>
+          <h3>ครัวชมวาฬ หาดสามร้อยยอด</h3>
+          <img class="restaurant-img" src="images/images (5).jpg" alt="ครัวชมวาฬ อ.สามร้อยยอด">
+          <div class="map-link-box">
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=ครัวชมวาฬ+สามร้อยยอด" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+          </div>
+          <p>ร้านอาหารริมชายหาดสามร้อยยอด เหมาะสำหรับมื้อครอบครัว มีทั้งอาหารทะเลสดและอาหารไทยหลากหลายเมนู</p>
+        </article>
+
+        <!-- 5. อ.กุยบุรี (ร้านที่ 1) -->
+        <article class="restaurant-card food-card" data-district="กุยบุรี">
+          <span class="district-badge">อ.กุยบุรี</span>
+          <h3>ร้านบ่อดิน</h3>
+          <img class="restaurant-img" src="images/images (6).jpg" alt="ร้านบ่อดิน กุยบุรี">
+          <div class="map-link-box">
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=ร้านบ่อดิน+กุยบุรี" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+          </div>
+          <p>เป็นร้านอาหารไทย อาหารป่า และอาหารซีฟู้ด บรรยากาศสบายๆ</p>
+        </article>
+
+        <!-- 5. อ.กุยบุรี (ร้านที่ 2) -->
+        <article class="restaurant-card food-card" data-district="กุยบุรี">
+          <span class="district-badge">อ.กุยบุรี</span>
+          <h3>ร้านอาหารป้าเอื้อง กุยบุรี</h3>
+          <img class="restaurant-img" src="images/images (7).jpg" alt="ร้านอาหารป้าเอื้อง อ.กุยบุรี">
+          <div class="map-link-box">
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=ร้านอาหารป้าเอื้อง+กุยบุรี" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+          </div>
+          <p>ร้านอาหารพื้นบ้านรสชาติดั้งเดิมประจำอำเภอกุยบุรี เมนูแนะนำคือผัดเผ็ดหมูป่าและต้มส้มปลากระบอก</p>
+        </article>
+
+        <!-- 6. อ.ทับสะแก (ร้านที่ 1) -->
+        <article class="restaurant-card food-card" data-district="ทับสะแก">
+          <span class="district-badge">อ.ทับสะแก</span>
+          <h3>ร้านอาหารชายทะเลทับสะแก</h3>
+          <img class="restaurant-img" src="images/images (8).jpg" alt="ร้านอาหารชายทะเลทับสะแก">
+          <div class="map-link-box">
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=ร้านอาหารชายทะเล+ทับสะแก" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+          </div>
+          <p>ร้านอาหารบรรยากาศสบายริมชายหาดทับสะแก เสิร์ฟอาหารทะเลสดใหม่ในราคาเป็นกันเอง</p>
+        </article>
+
+        <!-- 6. อ.ทับสะแก (ร้านที่ 2) -->
+        <article class="restaurant-card food-card" data-district="ทับสะแก">
+          <span class="district-badge">อ.ทับสะแก</span>
+          <h3>ครัวคุณต้น ทับสะแก</h3>
+          <img class="restaurant-img" src="images/images (9).jpg" alt="ครัวคุณต้น อ.ทับสะแก">
+          <div class="map-link-box">
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=ร้านอาหาร+ทับสะแก+ประจวบคีรีขันธ์" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+          </div>
+          <p>จุดแวะพักทานอาหารท้องถิ่นขึ้นชื่อของทับสะแก มีเมนูแกงคั่วหอยขมและอาหารตามสั่งรสเด็ด</p>
+        </article>
+
+        <!-- 7. อ.บางสะพาน (ร้านที่ 1) -->
+        <article class="restaurant-card food-card" data-district="บางสะพาน">
+          <span class="district-badge">อ.บางสะพาน</span>
+          <h3>ร้านหนูโภชนา บ้านกรูด</h3>
+          <img class="restaurant-img" src="images/images (10).jpg" alt="ร้านหนูโภชนา อ.บางสะพาน">
+          <div class="map-link-box">
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=หนูโภชนา+บ้านกรูด+บางสะพาน" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+          </div>
+          <p>ร้านอาหารทะเลชื่อดังริมหาดบ้านกรูด ขึ้นชื่อเรื่องปลาอินทรีทอดน้ำปลา กุ้งซอสมะขาม และปูผัดผงกะหรี่</p>
+        </article>
+
+        <!-- 7. อ.บางสะพาน (ร้านที่ 2) -->
+        <article class="restaurant-card food-card" data-district="บางสะพาน">
+          <span class="district-badge">อ.บางสะพาน</span>
+          <h3>ครัวริมหาด บ้านกรูด</h3>
+          <img class="restaurant-img" src="images/images (11).jpg" alt="ครัวริมหาด บ้านกรูด อ.บางสะพาน">
+          <div class="map-link-box">
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=ครัวริมหาด+บ้านกรูด+บางสะพาน" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+          </div>
+          <p>นั่งทานอาหารทะเลสดๆ รับลมทะเลริมหาดบ้านกรูด เมนูแนะนำคือยำไข่แมงดาและปลาหมึกนึ่งมะนาว</p>
+        </article>
+
+        <!-- 8. อ.บางสะพานน้อย (ร้านที่ 1) -->
+        <article class="restaurant-card food-card" data-district="บางสะพานน้อย">
+          <span class="district-badge">อ.บางสะพานน้อย</span>
+          <h3>ครัวชมทะเล อ่าวบางเบิด</h3>
+          <img class="restaurant-img" src="images/images (12).jpg" alt="ครัวชมทะเล อ่าวบางเบิด อ.บางสะพานน้อย">
+          <div class="map-link-box">
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=ร้านอาหาร+อ่าวบางเบิด+บางสะพานน้อย" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+          </div>
+          <p>ร้านอาหารริมอ่าวบางเบิด บรรยากาศเงียบสงบ อาหารทะเลสดขึ้นจากท่าเรือท้องถิ่นทุกวัน</p>
+        </article>
+
+        <!-- 8. อ.บางสะพานน้อย (ร้านที่ 2) -->
+        <article class="restaurant-card food-card" data-district="บางสะพานน้อย">
+          <span class="district-badge">อ.บางสะพานน้อย</span>
+          <h3>ร้านอาหารริมเล ปากคลองบางสะพานน้อย</h3>
+          <img class="restaurant-img" src="images/images (13).jpg" alt="ร้านอาหารริมเล อ.บางสะพานน้อย">
+          <div class="map-link-box">
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=ร้านอาหารริมเล+บางสะพานน้อย" target="_blank" rel="noopener">📍 เปิดแผนที่ Google Maps</a>
+          </div>
+          <p>ร้านอาหารพื้นบ้านและซีฟู้ดใกล้ท่าเรือไปเกาะทะลุ ขึ้นชื่อเรื่องต้มยำน้ำใสปลาเก๋าและหมึกผัดน้ำดำ</p>
+        </article>
+      </div>
+    </section>
+
+    <a class="button" href="places.html">กลับไปดูแหล่งท่องเที่ยว</a>
+  </main>
+
+  <footer>
+    <p>วรัชยา เยื่อใย รหัสประจำตัว 070 | ใบงานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
+  </footer>
+
+  <!-- สคริปต์สำหรับค้นหาและกรองร้านอาหารตามอำเภอ -->
+  <script>
+    function filterFood() {
+      const searchText = document.getElementById('foodSearchInput').value.toLowerCase();
+      const selectedDistrict = document.getElementById('foodDistrictSelect').value;
+      const cards = document.querySelectorAll('.food-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const district = card.getAttribute('data-district');
+        const cardText = card.textContent.toLowerCase();
+
+        const matchesDistrict = (selectedDistrict === 'all' || district === selectedDistrict);
+        const matchesSearch = cardText.includes(searchText);
+
+        if (matchesDistrict && matchesSearch) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('no-food-result').style.display = (visibleCount === 0) ? 'block' : 'none';
+    }
+  </script>
+</body>
+</html>
